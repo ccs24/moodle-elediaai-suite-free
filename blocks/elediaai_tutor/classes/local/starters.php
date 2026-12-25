@@ -68,7 +68,7 @@ final class starters {
      */
     public static function parse(string $raw): array {
         $items = [];
-        foreach (preg_split('/\R/', $raw) ?: [] as $line) {
+        foreach (preg_split('/\R/u', $raw) ?: [] as $line) {
             $item = self::parse_line($line);
             if ($item !== null) {
                 $items[] = $item;
@@ -90,7 +90,7 @@ final class starters {
         }
         $items = [];
         $rest = [];
-        foreach (preg_split('/\R/', $raw) ?: [] as $line) {
+        foreach (preg_split('/\R/u', $raw) ?: [] as $line) {
             if (trim($line) === '') {
                 continue;
             }
@@ -114,7 +114,7 @@ final class starters {
      * @return bool
      */
     public static function splittable(string $raw): bool {
-        foreach (preg_split('/\R/', $raw) ?: [] as $line) {
+        foreach (preg_split('/\R/u', $raw) ?: [] as $line) {
             $open = preg_match_all('/\{mlang\s+[^}]+\}/i', $line);
             $close = preg_match_all('/\{mlang\}/i', $line);
             $spanopen = preg_match_all('/<span\b[^>]*>/i', $line);
@@ -145,7 +145,7 @@ final class starters {
                 $lines[] = $line;
             }
         }
-        foreach (preg_split('/\R/', $rest) ?: [] as $line) {
+        foreach (preg_split('/\R/u', $rest) ?: [] as $line) {
             if (trim($line) !== '') {
                 $lines[] = trim($line);
             }
